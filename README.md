@@ -1,48 +1,48 @@
-## 🏋️ `pve_status_report.sh` – Rapport d’état PVE avec notification Telegram
+## 🏋️ `pve_status_report.sh`: PVE status report with Telegram notification
 
-Ce script génère un **rapport quotidien complet** de l’état de ton hôte **Proxmox VE (PVE)** ainsi que de toutes ses **VMs (QEMU)** et **CTs (LXC)**. Il envoie le tout directement dans ton **groupe Telegram**, joliment formaté.
-
----
-
-### ✅ Fonctionnalités
-
-- Affiche l’usage **CPU, RAM, disque** et **uptime** de l’hôte
-- Liste toutes les **VMs et CTs en ligne** avec :
-  - `% CPU` réel (via `ps` pour QEMU, `cpu.stat` pour LXC)
-  - RAM utilisée / allouée
-  - Uptime au format `7j18h` ou `1h32`
-- Liste les VMs/CTs **hors ligne**
-- **Compatibilité cgroup v2** pour LXC
-- Envoie le rapport sur **Telegram** (bot + groupe)
+This script generates a **complete daily report** on the state of your **Proxmox VE (PVE)** host and of all its **VMs (QEMU)** and **CTs (LXC)**. It sends everything directly to your **Telegram group**, nicely formatted.
 
 ---
 
-### 🛠️ Prérequis
+### ✅ Features
 
-- Proxmox VE avec `bash`, `awk`, `curl`
-- Un **bot Telegram** et l’**ID du groupe** dans lequel tu veux envoyer les rapports
-- Système utilisant **cgroup v2** (cas détecté automatiquement)
+- Shows **CPU, RAM, disk** usage and **uptime** of the host
+- Lists all **online VMs and CTs** with:
+  - Real `% CPU` (through `ps` for QEMU, `cpu.stat` for LXC)
+  - RAM used / allocated
+  - Uptime in the format `7j18h` or `1h32`
+- Lists the **offline** VMs/CTs
+- **cgroup v2 compatibility** for LXC
+- Sends the report to **Telegram** (bot + group)
+
+---
+
+### 🛠️ Prerequisites
+
+- Proxmox VE with `bash`, `awk`, `curl`
+- A **Telegram bot** and the **ID of the group** in which you want to send the reports
+- System using **cgroup v2** (case detected automatically)
 
 ---
 
 ### 📁 Installation
 
-1. Place le script ici :
+1. Place the script here:
    ```bash
    /home/scripts/pve_status_report.sh
    ```
 
-2. Rends-le exécutable :
+2. Make it executable:
    ```bash
    chmod +x /home/scripts/pve_status_report.sh
    ```
 
-3. Ajoute-le à `crontab` pour une exécution automatique tous les matins à 8h :
+3. Add it to `crontab` for an automatic execution every morning at 8:00:
    ```bash
    crontab -e
    ```
 
-   Et ajoute :
+   And add:
    ```cron
    0 8 * * * /home/scripts/pve_status_report.sh
    ```
@@ -51,7 +51,7 @@ Ce script génère un **rapport quotidien complet** de l’état de ton hôte **
 
 ### ✏️ Configuration
 
-Les deux variables suivantes doivent être correctement renseignées en haut du script :
+The two following variables must be correctly set at the top of the script:
 
 ```bash
 TELEGRAM_BOT_TOKEN="TON_TOKEN_ICI"
@@ -60,7 +60,7 @@ TELEGRAM_CHAT_ID="TON_CHAT_ID_ICI"
 
 ---
 
-### 📦 Exemple de sortie Telegram
+### 📦 Example of Telegram output
 
 ```text
 📊 État de PVE [pve] – 2025-04-23 17:10
@@ -85,10 +85,10 @@ CPU 0%, RAM 0/8192 Mo, Uptime: 0h00
 
 ---
 
-### 🧪 Debug & Astuces
+### 🧪 Debug and tips
 
-- Si une valeur CPU LXC est absente ou aberrante, le script force `0%` par défaut
-- Tu peux exécuter ce script manuellement à tout moment :
+- If an LXC CPU value is missing or aberrant, the script forces `0%` by default
+- You can run this script manually at any time:
   ```bash
   bash /home/scripts/pve_status_report.sh
   ```
